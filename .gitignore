@@ -1,12 +1,7 @@
-# Ignore IDE files
-*.iml
-.idea/ 
-.vscode/
-
-# Ignore compiled Java files
-*.class
 target/
-bin/
-
-# Ignore environment files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.log
 .env

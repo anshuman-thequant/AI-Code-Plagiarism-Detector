@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare source-code submissions using token and fingerprint similarity.">
+  <title>Code Similarity Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Code Similarity Lab home">
+      <span class="brand-mark">CS</span>
+      <span>Code Similarity <b>Lab</b></span>
+    </a>
+    <span class="top-note"><span class="status-dot"></span> Local analysis</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">SOURCE CODE ANALYSIS / JAVA BACKEND</p>
+      <h1>Find patterns.<br><span>Review similarities.</span></h1>
+      <p class="hero-copy">Compare programming submissions with token, n-gram and winnowing-based similarity signals. Results help prioritize manual review — they do not determine misconduct.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel upload-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / INPUT</p>
+            <h2>Upload submissions</h2>
+          </div>
+          <span class="limit-pill">2–20 files</span>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="sourceFiles">
+          <span class="upload-icon">↑</span>
+          <strong>Drop source files here</strong>
+          <span>or <u>browse your computer</u></span>
+          <small>JAVA · C · C++ · JS · PY · 2 MB per file</small>
+          <input id="sourceFiles" type="file" multiple accept=".java,.c,.h,.cpp,.cc,.hpp,.js,.py">
+        </label>
+
+        <div class="file-list-wrap">
+          <div class="list-heading"><span>Selected files</span><button id="clearFiles" class="text-button" type="button">Clear all</button></div>
+          <ul id="fileList" class="file-list"><li class="empty-files">No files selected yet.</li></ul>
+        </div>
+
+        <div class="threshold-row">
+          <div>
+            <label for="threshold">Review threshold</label>
+            <p>Pairs at or above this score are flagged for review.</p>
+          </div>
+          <output id="thresholdValue" for="threshold">70%</output>
+        </div>
+        <input id="threshold" class="range" type="range" min="0" max="100" value="70">
+        <button id="analyzeButton" class="primary-button" type="button" disabled>
+          <span>Run comparison</span><span aria-hidden="true">↗</span>
+        </button>
+        <p class="privacy-note">Files are processed by this local application and are not saved to a database.</p>
+      </div>
+
+      <div class="panel results-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / RESULTS</p>
+            <h2>Comparison report</h2>
+          </div>
+          <button id="downloadCsv" class="secondary-button" type="button" disabled>↓ Export CSV</button>
+        </div>
+
+        <div id="welcomeState" class="welcome-state">
+          <div class="orbit-art"><span></span><span></span><span></span><b>∑</b></div>
+          <h3>Your report will appear here</h3>
+          <p>Upload at least two source files and run a comparison to see pairwise similarity scores.</p>
+        </div>
+
+        <div id="loadingState" class="loading-state hidden">
+          <div class="spinner"></div><strong>Comparing source files…</strong>
+          <span>Normalizing tokens and calculating similarity signals.</span>
+        </div>
+
+        <div id="errorState" class="error-state hidden" role="alert"></div>
+
+        <div id="reportState" class="hidden">
+          <div class="summary-grid">
+            <div class="summary-card"><span>Files analyzed</span><strong id="summaryFiles">0</strong></div>
+            <div class="summary-card"><span>Pairs compared</span><strong id="summaryPairs">0</strong></div>
+            <div class="summary-card"><span>Flagged for review</span><strong id="summaryFlagged">0</strong></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Submission pair</th><th>Cosine</th><th>5-gram</th><th>Winnowing</th><th>Combined</th><th>Status</th></tr></thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+          <p class="method-note"><b>Interpretation:</b> A high score is a signal for human review, not proof of plagiarism. Shared prompts, templates and common algorithms can produce similar code.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>CODE SIMILARITY LAB <span class="footer-separator">/</span> RESEARCH PROTOTYPE</span>
+      <span>Rule-based baseline · No AI model claimed</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
